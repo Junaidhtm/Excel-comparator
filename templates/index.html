@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Comparator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Excel Comparator</h1>
+            <p class="subtitle">Upload two Excel files to compare values.</p>
+            
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div class="alert">
+                  {% for message in messages %}
+                    <p>{{ message }}</p>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <form action="/compare" method="post" enctype="multipart/form-data">
+                <div class="file-group">
+                    <label for="file1" class="file-label">
+                        <span>Base Excel (Excel 1)</span>
+                        <input type="file" name="file1" id="file1" accept=".xlsx, .xls" required>
+                    </label>
+                </div>
+                
+                <div class="file-group">
+                    <label for="file2" class="file-label">
+                        <span>Comparison Excel (Excel 2)</span>
+                        <input type="file" name="file2" id="file2" accept=".xlsx, .xls" required>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary">Compare Files</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
